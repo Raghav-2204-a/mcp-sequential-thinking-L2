@@ -1,0 +1,27 @@
+{
+  "name": "mcp-sequential-thinking",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "level1": "node --experimental-sqlite --import tsx/esm src/server_l1.ts",
+    "ai-l1": "node --env-file=.env --experimental-sqlite --import tsx/esm src/ai_l1.ts",
+    "multi": "node --env-file=.env --experimental-sqlite --import tsx/esm src/multi.ts",
+    "auto": "node --env-file=.env --experimental-sqlite --import tsx/esm src/autonomous.ts",
+    "client": "node --experimental-sqlite --import tsx/esm src/client.ts",
+    "ai": "node --env-file=.env --experimental-sqlite --import tsx/esm src/ai.ts",
+    "server": "node --experimental-sqlite --import tsx/esm src/server.ts",
+    "viz": "node --experimental-sqlite --import tsx/esm src/api.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "openai": "^4.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.11",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

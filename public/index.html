@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequential Thinking — Reasoning Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🧠</span>
+        <div>
+          <div class="logo-title">Sequential Thinking</div>
+          <div class="logo-sub">Reasoning Visualizer · L3</div>
+        </div>
+      </div>
+      <div class="live-badge" id="liveBadge">
+        <span class="live-dot"></span>LIVE
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Search sessions…" />
+    </div>
+
+    <div class="sessions-label">
+      SESSIONS <span id="sessionCount" class="count-badge">0</span>
+    </div>
+
+    <div class="session-list" id="sessionList">
+      <div class="empty-state-side">No sessions yet.<br/>Run <code>npm run ai</code> to start.</div>
+    </div>
+  </aside>
+
+  <!-- ── Main Panel ──────────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div id="sessionTitle" class="session-title">Select a session →</div>
+        <div id="sessionMeta" class="session-meta"></div>
+      </div>
+      <div class="topbar-right">
+        <div class="branch-legend" id="branchLegend"></div>
+        <button class="btn-delete" id="deleteBtn" style="display:none" onclick="deleteSession()">🗑 Delete</button>
+      </div>
+    </header>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" id="statsBar" style="display:none">
+      <div class="stat" id="statTotal">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Thoughts</span>
+      </div>
+      <div class="stat" id="statBranches">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Branches</span>
+      </div>
+      <div class="stat" id="statRevisions">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Revisions</span>
+      </div>
+      <div class="stat" id="statMain">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Main Path</span>
+      </div>
+    </div>
+
+    <!-- Thought timeline -->
+    <div class="timeline-wrap">
+      <div id="emptyMain" class="empty-state-main">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">No session selected</div>
+        <div class="empty-sub">Pick a session from the sidebar to explore its reasoning chain</div>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
